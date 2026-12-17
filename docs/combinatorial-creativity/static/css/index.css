@@ -12,6 +12,7 @@ body { font-family: 'Noto Sans', sans-serif; }
 .publication-affiliations { color: #6b6b6b; margin-top: .6rem; max-width: 780px; margin-left: auto; margin-right: auto; }
 .publication-affiliations .author-block { margin: 0 .5em; }
 .publication-affiliations sup { margin-right: 1px; }
+.publication-venue { font-family: 'Google Sans', sans-serif; font-weight: 600; margin-top: .75rem; }
 .link-block a { margin-top: 5px; margin-bottom: 5px; }
 
 .teaser .hero-body { padding-top: 1.5rem; padding-bottom: 3rem; }
