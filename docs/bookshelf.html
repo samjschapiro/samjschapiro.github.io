@@ -130,6 +130,13 @@ https://badge.dimensions.ai/
 </header>
 
 
+<section class="shelf-chart" aria-labelledby="shelf-chart-title">
+<h2 id="shelf-chart-title" class="shelf-chart-title">Books read over time</h2>
+<p class="shelf-chart-sub"></p>
+<div class="shelf-chart-plot"></div>
+<div class="shelf-chart-tip" role="status" hidden></div>
+<details class="shelf-chart-table"><summary>Show as table</summary><table><thead><tr><th>Month</th><th>Books</th><th>Titles</th></tr></thead><tbody></tbody></table></details>
+</section>
 <div class="shelf-controls">
 <p><span class="shelf-controls-label">Sort by:</span> <button data-sort="date" class="active">date</button> <button data-sort="rating">rating</button> <button data-sort="category">category</button></p>
 </div>
@@ -1105,6 +1112,132 @@ document.addEventListener('DOMContentLoaded', () => {
       meta.forEach(p => p.remove());
     }
   });
+
+  // ---- Overall number: order read (oldest = 1). Same month: by shelf code. In progress: last.
+  const shelfCode = b => {
+    const m = ((b.querySelector('strong') || {}).textContent || '').match(/^([A-Z])(\d+):/);
+    return m ? [m[1], parseInt(m[2])] : ['', 0];
+  };
+  const titleOf = b => ((b.querySelector('strong') || {}).textContent || '').replace(/^[A-Z]\d+:\s*/, '');
+  const chrono = books.slice().sort((a, b) => {
+    const ca = shelfCode(a), cb = shelfCode(b);
+    return (a.dataset.date - b.dataset.date) || ca[0].localeCompare(cb[0]) || (ca[1] - cb[1]);
+  });
+  chrono.forEach((b, i) => {
+    const holder = b.querySelector('p:first-child');
+    if (!holder) return;
+    const tag = document.createElement('span');
+    tag.className = 'book-num';
+    tag.textContent = i + 1;
+    tag.title = `Book ${i + 1} of ${chrono.length}, in the order read`;
+    holder.appendChild(tag);
+  });
+
+  // ---- Chart: books finished per month (in-progress books aren't plotted).
+  (function drawShelfChart() {
+    const section = document.querySelector('.shelf-chart');
+    if (!section) return;
+    const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const label = d => `${MON[(d - 1) % 12]} ${Math.floor((d - 1) / 12)}`;
+    const finished = chrono.filter(b => +b.dataset.date > 0 && +b.dataset.date < 999999);
+    if (!finished.length) { section.remove(); return; }
+    const byMonth = new Map();
+    finished.forEach(b => {
+      const d = +b.dataset.date;
+      if (!byMonth.has(d)) byMonth.set(d, []);
+      byMonth.get(d).push(titleOf(b));
+    });
+    const first = +finished[0].dataset.date, last = +finished[finished.length - 1].dataset.date;
+    const months = [];
+    for (let d = first; d <= last; d++) months.push({ d, titles: byMonth.get(d) || [] });
+    const maxN = Math.max(...months.map(m => m.titles.length));
+    const ongoing = books.length - finished.length;
+
+    section.querySelector('.shelf-chart-sub').textContent =
+      `${finished.length} books finished between ${label(first)} and ${label(last)}, by month finished` +
+      (ongoing ? ` (${ongoing} in progress not shown).` : '.');
+
+    const tbody = section.querySelector('tbody');
+    tbody.innerHTML = '';
+    months.filter(m => m.titles.length).forEach(m => {
+      const tr = document.createElement('tr');
+      [label(m.d), m.titles.length, m.titles.join('; ')].forEach(v => {
+        const td = document.createElement('td'); td.textContent = v; tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+
+    const plot = section.querySelector('.shelf-chart-plot');
+    const tip = section.querySelector('.shelf-chart-tip');
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (name, attrs, parent) => {
+      const e = document.createElementNS(NS, name);
+      for (const k in attrs) e.setAttribute(k, attrs[k]);
+      parent.appendChild(e); return e;
+    };
+
+    function render() {
+      const W = Math.max(280, plot.clientWidth), H = 200;
+      const ml = 30, mr = 8, mt = 10, mb = 30;
+      const pw = W - ml - mr, ph = H - mt - mb;
+      const slot = pw / months.length;
+      const bw = Math.max(2, Math.min(24, slot - 3));
+      const yStep = maxN <= 6 ? 1 : Math.ceil(maxN / 5);
+      const yMax = Math.ceil(maxN / yStep) * yStep;
+      const y = v => mt + ph - (v / yMax) * ph;
+
+      plot.innerHTML = '';
+      const svg = el('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img',
+        'aria-label': `Bar chart of books finished per month, ${label(first)} to ${label(last)}; at most ${maxN} in one month.` }, plot);
+
+      for (let v = 0; v <= yMax; v += yStep) {
+        el('line', { x1: ml, x2: W - mr, y1: y(v), y2: y(v), class: v ? 'grid' : 'axis' }, svg);
+        el('text', { x: ml - 8, y: y(v) + 4, class: 'tick', 'text-anchor': 'end' }, svg).textContent = v;
+      }
+
+      const labelEvery = [1, 2, 3, 6, 12].find(s => s * slot >= 68) || 12;
+      months.forEach((m, i) => {
+        const cx = ml + slot * (i + 0.5);
+        const mon = (m.d - 1) % 12;
+        if (mon % labelEvery === 0) {
+          el('line', { x1: cx, x2: cx, y1: mt + ph, y2: mt + ph + 4, class: 'axis' }, svg);
+          el('text', { x: cx, y: H - 8, class: 'tick', 'text-anchor': 'middle' }, svg).textContent = label(m.d);
+        }
+        const n = m.titles.length;
+        let bar = null;
+        if (n) {
+          const x0 = cx - bw / 2, x1 = cx + bw / 2, top = y(n), base = y(0), r = Math.min(4, bw / 2, base - top);
+          bar = el('path', { class: 'bar', d: `M${x0},${base}V${top + r}Q${x0},${top} ${x0 + r},${top}H${x1 - r}Q${x1},${top} ${x1},${top + r}V${base}Z` }, svg);
+        }
+        const hit = el('rect', { x: ml + slot * i, y: mt, width: slot, height: ph, class: 'hit' }, svg);
+        const show = () => {
+          if (bar) bar.classList.add('on');
+          tip.innerHTML = '';
+          const head = document.createElement('div');
+          head.innerHTML = `<strong>${label(m.d)}</strong> · ${n} book${n === 1 ? '' : 's'}`;
+          tip.appendChild(head);
+          if (n) {
+            const ul = document.createElement('ul');
+            m.titles.forEach(t => { const li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+            tip.appendChild(ul);
+          }
+          tip.hidden = false;
+          const tw = tip.offsetWidth;
+          let left = plot.offsetLeft + cx - tw / 2;
+          left = Math.max(plot.offsetLeft, Math.min(left, plot.offsetLeft + W - tw));
+          tip.style.left = left + 'px';
+          tip.style.top = (plot.offsetTop + y(Math.max(n, 0)) - tip.offsetHeight - 10) + 'px';
+        };
+        const hide = () => { if (bar) bar.classList.remove('on'); tip.hidden = true; };
+        hit.addEventListener('mouseenter', show);
+        hit.addEventListener('mouseleave', hide);
+        hit.addEventListener('click', show);
+      });
+    }
+    render();
+    let lastW = plot.clientWidth;
+    new ResizeObserver(() => { if (plot.clientWidth !== lastW) { lastW = plot.clientWidth; render(); } }).observe(plot);
+  })();
 
   function sortBooks(key) {
     books.sort((a, b) => {

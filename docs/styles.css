@@ -1068,6 +1068,78 @@ body.bookshelf-page .book .meta-cat {
 body.bookshelf-page .grid ul,
 body.bookshelf-page .grid ol { padding-left: 0; }
 
+/* ---------- Bookshelf: order-read number on each cover ---------- */
+body.bookshelf-page .book > p:first-child { position: relative; }
+body.bookshelf-page .book .book-num {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  min-width: 1.6rem;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: rgba(26, 26, 26, 0.82);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  pointer-events: none;
+  transition: transform 0.15s ease;
+}
+body.bookshelf-page .book:hover .book-num { transform: translateY(-5px); }
+
+/* ---------- Bookshelf: books read over time ---------- */
+body.bookshelf-page .shelf-chart {
+  position: relative;
+  max-width: 1120px;
+  margin: 0 auto 1.75rem;
+}
+body.bookshelf-page .shelf-chart-title {
+  font-size: 1.15rem;
+  margin: 0 0 0.2rem;
+  border: none;
+  padding: 0;
+}
+body.bookshelf-page .shelf-chart-sub {
+  margin: 0 0 0.6rem;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+body.bookshelf-page .shelf-chart-plot { width: 100%; }
+body.bookshelf-page .shelf-chart svg { display: block; overflow: visible; }
+body.bookshelf-page .shelf-chart .grid { stroke: var(--color-border); stroke-width: 1; }
+body.bookshelf-page .shelf-chart .axis { stroke: #b9b9b9; stroke-width: 1; }
+body.bookshelf-page .shelf-chart .tick {
+  font-family: var(--font-body);
+  font-size: 11px;
+  fill: var(--color-text-muted);
+}
+body.bookshelf-page .shelf-chart .bar { fill: #6b4423; }
+body.bookshelf-page .shelf-chart .bar.on { fill: #3d240e; }
+body.bookshelf-page .shelf-chart .hit { fill: transparent; cursor: default; }
+body.bookshelf-page .shelf-chart-tip {
+  position: absolute;
+  z-index: 5;
+  max-width: 280px;
+  padding: 7px 10px;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--color-text);
+  pointer-events: none;
+}
+body.bookshelf-page .shelf-chart-tip ul { margin: 4px 0 0; padding-left: 1.1em; color: var(--color-text-muted); }
+body.bookshelf-page .shelf-chart-tip li { font-size: 0.8rem; line-height: 1.35; margin: 0; }
+body.bookshelf-page .shelf-chart-table { margin-top: 0.4rem; font-size: 0.8rem; color: var(--color-text-muted); }
+body.bookshelf-page .shelf-chart-table summary { cursor: pointer; }
+body.bookshelf-page .shelf-chart-table table { margin-top: 0.4rem; border-collapse: collapse; }
+body.bookshelf-page .shelf-chart-table th,
+body.bookshelf-page .shelf-chart-table td { padding: 3px 10px 3px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--color-border); }
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
