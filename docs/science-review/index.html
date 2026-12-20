@@ -78,11 +78,11 @@ on impact, so the colour scale covers only the 98th to 100th percentile. Grey po
    surprise. Batch normalisation, word2vec and Adam were as surprising or more but closed no gap or loop; they started something new instead
    of joining what existed.</li>
 <li><strong>Opening a problem is the opposite of closing one.</strong> Papers that independent work labels as opening a problem
-   later research took up (Kedrick et al. 2026) score low on convergence: their median is the 23rd percentile, and
-   46% are in its bottom fifth, twice the share of papers with no new combination. Two sets of labels, built
-   separately from different data, agree that opening and closing are opposite acts. Openers also score higher on
-   surprise, but through new concept pairs and emerging topics; on model-based surprise alone they score lower
-   than other papers. Opening problems drives progress, but closing gaps does too: 655 of the 2,262
+   later research took up (Kedrick et al. 2026) score low on convergence: their median is the 23rd percentile, against
+   the 50th for the average paper. Two sets of labels, built
+   separately from different data, agree that opening and closing are opposite acts. Openers also score somewhat higher on
+   surprise, but through new concept pairs and emerging topics; on model-based surprise alone they are about
+   average. Opening problems drives progress, but closing gaps does too: 655 of the 2,262
    landmarks are in the top third of convergence.</li>
 <li><strong>Disruption does not track novelty.</strong> The CD index, widely read as a measure of breakthrough work, shares
    almost nothing with surprise or new concept pairs (loadings 0.04 and 0.04). It groups instead with short
@@ -301,65 +301,45 @@ they introduced a new combination without joining existing areas. GloVe was neit
 in the bottom tenth of surprise to 11.8% in the top tenth (1.4 times). Closing a gap makes no difference (10.0%
 either way).</p>
 <h3>Papers that opened a problem score low on convergence</h3>
-<p>Kedrick et al. (2026) label papers that opened a problem later work took up; 4,320 are in the sample. They are the
-opposite of convergent. Their median convergence is the 23rd percentile, against the 47th for papers with no new
-combination and the 35th for other papers with one, and 46% are in the bottom fifth of convergence, against 22%
-and 33%. Only 9% close a gap, against 15% of papers with no new combination.</p>
+<p>Kedrick et al. (2026) label papers that opened a problem later work took up; 4,320 are in the sample. Compared
+with the average paper, they are clearly less convergent and somewhat higher on surprise, and no different on
+disruption or impact.</p>
 <table>
 <thead>
 <tr>
 <th></th>
 <th>Problem-openers</th>
-<th>Other papers with a new combination</th>
-<th>Papers with no new combination</th>
+<th>Average paper</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Convergence, median percentile</td>
 <td>23</td>
-<td>35</td>
-<td>47</td>
-</tr>
-<tr>
-<td>In the bottom fifth of convergence</td>
-<td>46%</td>
-<td>33%</td>
-<td>22%</td>
+<td>50</td>
 </tr>
 <tr>
 <td>Close a gap</td>
 <td>9%</td>
-<td>11%</td>
-<td>15%</td>
+<td>12%</td>
 </tr>
 <tr>
 <td>Surprise, median percentile</td>
 <td>60</td>
-<td>55</td>
-<td>48</td>
-</tr>
-<tr>
-<td>In the top fifth of surprise</td>
-<td>30%</td>
-<td>26%</td>
-<td>18%</td>
+<td>50</td>
 </tr>
 <tr>
 <td>Contain a new concept pair</td>
 <td>47%</td>
-<td>39%</td>
-<td>26%</td>
+<td>28%</td>
 </tr>
 <tr>
-<td>Model-based surprise, median percentile</td>
+<td>Model-based surprise alone, median percentile</td>
 <td>48</td>
-<td>56</td>
-<td>60</td>
+<td>50</td>
 </tr>
 <tr>
 <td>Disruption, median percentile</td>
-<td>51</td>
 <td>51</td>
 <td>50</td>
 </tr>
@@ -367,16 +347,14 @@ and 33%. Only 9% close a gap, against 15% of papers with no new combination.</p>
 <td>Impact, median percentile</td>
 <td>52</td>
 <td>50</td>
-<td>49</td>
 </tr>
 </tbody>
 </table>
-<p>Openers also score higher on the surprise dimension, 30% of them in its top fifth against 18% of papers with no
-new combination, but not because their combinations are improbable. The gain comes from new concept pairs (47%
-contain one, against 26%) and from lying near newly forming topics; on model-based surprise alone they score
-lower. Opening a problem, in these data, means working where the field is just forming and leaving its gaps open,
-not making a combination the field's model finds unlikely. Some of the new-pair gain is built in: by Kedrick et al.'s
-own definition, every opener contains a new concept pair.</p>
+<p>Their higher surprise does not come from improbable combinations: on model-based surprise alone they are about
+average. It comes from new concept pairs and from lying near newly forming topics. Opening a problem, in these
+data, means working where a topic is just forming and leaving its gaps open, not making a combination the field's
+model finds unlikely. Some of the new-pair gain is built in: by Kedrick et al.'s own definition, every opener
+contains a new concept pair.</p>
 <h2>Discussion</h2>
 <p>For cognitive science, surprise and convergence are the divergent and convergent modes of producing an idea, and
 impact is its value. For the science of science, surprise is how far a paper moved the field's expectations,
