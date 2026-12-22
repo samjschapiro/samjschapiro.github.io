@@ -78,8 +78,8 @@ on impact, so the colour scale covers only the 98th to 100th percentile. Grey po
    lines of work, AlexNet, VGG, ResNet and Faster R-CNN, are high on convergence and above the median on
    surprise. Batch normalisation, word2vec and Adam were as surprising or more but closed no gap or loop; they started something new instead
    of joining what existed. Papers chosen by awards rather than citations differ: test-of-time winners are as
-   surprising but lean toward convergence (median 65th percentile, against 38th for the most-cited), and only 31 of
-   73 are among the most-cited 0.01%. Citations and peer recognition agree on surprise but part ways on closing gaps.</li>
+   surprising but lean toward convergence (median 64th percentile, against 38th for the most-cited), and only 31 of
+   75 are among the most-cited 0.01%. Citations and peer recognition agree on surprise but part ways on closing gaps.</li>
 <li><strong>Opening a problem is the opposite of closing one.</strong> Papers that independent work labels as opening a problem
    later research took up (Kedrick et al. 2026) score low on convergence: their median is the 23rd percentile, against
    the 50th for the average paper. Two sets of labels, built
@@ -308,7 +308,7 @@ bottom third of convergence and 24–32% in the top third.</p>
 <p>Papers chosen by peers rather than citations look different. Test-of-time awards, given about ten years after
 publication by 13 computer science venues, and best-paper awards, given at publication, both pick papers above
 average on surprise, as the most-cited are. But they lean toward convergence where the most-cited lean away from
-it. The sets overlap little: 31 of 73 test-of-time papers and 6 of 166 best papers are among the most-cited 0.01%.</p>
+it. The sets overlap little: 31 of 75 test-of-time papers and 6 of 441 best papers are among the most-cited 0.01%.</p>
 <p>Median percentiles, and shares in the top and bottom third of convergence.</p>
 <table>
 <thead>
@@ -324,51 +324,52 @@ it. The sets overlap little: 31 of 73 test-of-time papers and 6 of 166 best pape
 <tr>
 <td>Papers</td>
 <td>2,262</td>
-<td>73</td>
-<td>166</td>
+<td>75</td>
+<td>441</td>
 <td>3.26 million</td>
 </tr>
 <tr>
 <td>Surprise</td>
 <td>60</td>
-<td>69</td>
-<td>70</td>
+<td>65</td>
+<td>66</td>
 <td>50</td>
 </tr>
 <tr>
 <td>Convergence</td>
 <td>38</td>
-<td>65</td>
-<td>56</td>
+<td>64</td>
+<td>59</td>
 <td>50</td>
 </tr>
 <tr>
 <td>Top third of convergence</td>
 <td>29%</td>
-<td>47%</td>
-<td>44%</td>
+<td>45%</td>
+<td>45%</td>
 <td>33%</td>
 </tr>
 <tr>
 <td>Bottom third of convergence</td>
 <td>45%</td>
-<td>27%</td>
-<td>33%</td>
+<td>29%</td>
+<td>29%</td>
 <td>33%</td>
 </tr>
 <tr>
 <td>Disruption</td>
 <td>26</td>
-<td>21</td>
-<td>21</td>
+<td>24</td>
+<td>27</td>
 <td>50</td>
 </tr>
 </tbody>
 </table>
-<p>The award sets are small, so the difference on convergence is moderately certain: the test-of-time and best-paper
-shares in the top third are about 2.4 and 3 standard errors above a third. They also lean toward the venues the
-sample covers best. Nearly every test-of-time paper from the machine learning and vision venues is in the sample,
-but only 26 of 193 best papers from the main human-computer interaction venue are.</p>
+<p>The lean toward convergence is clear for best papers (the share in the top third is about 5 standard errors above
+a third) and weaker for the smaller test-of-time set (about 2). It does not rest on one venue: leaving out the
+venue with the most best papers, in software engineering, or the one with the next most, in human-computer
+interaction, leaves the median at the 58th and 64th percentiles. Best papers in human-computer interaction are the
+exception, at the 33rd.</p>
 <h3>Surprise predicts citations only modestly</h3>
 <p>Being among the most-cited tenth of papers in a year becomes more likely with surprise, rising steadily from 8.3%
 in the bottom tenth of surprise to 11.8% in the top tenth (1.4 times). Closing a gap makes no difference (10.0%
@@ -555,8 +556,9 @@ OpenAlex holds several records of one paper, the most-cited record is used.</p>
 Conference, SIGMOD, VLDB and SIGCOMM (98 papers published 2010–2016), and best-paper awards at computer science
 conferences from a public compilation (697 papers, 2010–2019), taken from the award pages. Where a page gives no
 publication year, we use the award year minus ten. Papers are matched to the sample by title, allowing a year either
-way and taking the most-cited record: 73 test-of-time and 166 best papers match. Nearly all unmatched papers are
-absent from the sample rather than mismatched.</p>
+way and taking the most-cited record. Titles are looked up in the full OpenAlex snapshot: 75 test-of-time and 441
+best papers are in the sample with all ten metrics. Of the rest, most have titles that differ in OpenAlex; about 45
+are in OpenAlex but lack a metric, and 11 are not classed as computer science.</p>
 <p><strong>Citations and problem-openers.</strong> Highly cited means the top tenth by citations to 2025 within year. Problem-opener
 comparisons use the labels of Kedrick et al. (2026), matched to OpenAlex. Percentiles for labelled papers are
 against the full sample; model-based surprise and new pairs are the raw metrics, ranked within year.</p>
